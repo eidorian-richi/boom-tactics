@@ -65,8 +65,16 @@ export default class GameScene extends Phaser.Scene {
      * create()
      * Called after preload - set up all game objects here
      * This is like OnCreate in Android or Initialize in .NET
+     * Also called when scene.restart() is used
      */
     create() {
+        // Reset game state (important for restarts)
+        this.gameOver = false;
+        this.currentPlayer = 1;
+        this.controlMode = 'aim';
+        this.activeProjectile = null;
+        this.projectiles = [];
+
         // Generate the terrain
         this.createTerrain();
 
